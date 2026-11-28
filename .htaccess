@@ -1,0 +1,17 @@
+# Handle Dynamic Sitemap
+RewriteRule ^sitemap\.xml$ /api/sitemap.php [L]
+
+# Handle React Routing
+RewriteEngine On
+RewriteBase /
+RewriteRule ^index\.html$ - [L]
+
+# Exclude existing files, directories, API, and images
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/api/.*$
+RewriteCond %{REQUEST_URI} !^/images/.*$
+RewriteRule . /index.html [L]
+
+# Optional: Set PHP timezone
+# php_value date.timezone Asia/Kolkata
